@@ -33,3 +33,7 @@ p {
   font-size: 1.125rem;
   overflow-wrap: anywhere;
 }
+
+.date-line {
+  margin-top: 0.5rem;
+}
