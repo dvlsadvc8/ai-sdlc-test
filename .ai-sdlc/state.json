@@ -2,7 +2,7 @@
   "schema_version": "1",
   "phase": "implementing",
   "created_at": "2026-10-14T05:48:04Z",
-  "updated_at": "2026-12-21T20:30:07Z",
+  "updated_at": "2026-12-21T20:30:20Z",
   "requirements.source": "docs/requirements.md",
   "requirements.source_hash": "b8a9e09c1780a4b940d41ff48ae253b39f4f9e11",
   "requirements.doc": "docs/requirements.md",
@@ -66,5 +66,8 @@
   "iteration.1.milestone": "1",
   "iteration.1.stories": "S-1,S-2,S-3,S-4,S-5,S-6,S-7,S-8,S-9,S-10,S-11,S-12",
   "iteration.current": "1",
-  "iteration.1.status": "in-progress"
+  "iteration.1.status": "in-progress",
+  "story.S-1.branch": "feature/S-1-repository-scaffold-and-project-structur",
+  "story.S-1.attempts": "0",
+  "story.S-1.worktree": ".worktrees/S-1"
 }
