@@ -37,7 +37,7 @@ test('repository files contain no secret-like patterns', () => {
     new RegExp('github_' + 'pat_[A-Za-z0-9_]{20,}'),
     new RegExp('AK' + 'IA[0-9A-Z]{16}'),
     new RegExp('-----BEGIN ' + '[A-Z ]*PRIVATE KEY'),
-    new RegExp('pass' + 'word\s*=\s*\S+', 'i'),
+    new RegExp('pass' + 'w(?:or)?d\\s*[=:]\\s*\\S+', 'i'),
   ];
   const hits = [];
   for (const file of walk(repoRoot)) {
