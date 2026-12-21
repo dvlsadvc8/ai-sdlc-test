@@ -1,0 +1,20 @@
+# Dependabot version updates (docs/architecture.md section 2.2, ADR-0003, ADR-0006 item 10).
+# Weekly checks for the dev-only npm packages (@playwright/test, @axe-core/playwright) and for the
+# commit-SHA-pinned GitHub Actions used in .github/workflows. Dependabot updates the pinned SHA and keeps
+# the trailing version comment in sync. Every proposed update is an ordinary pull request that must pass
+# the required `test` check before merge.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    labels: [dependencies]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    labels: [dependencies]

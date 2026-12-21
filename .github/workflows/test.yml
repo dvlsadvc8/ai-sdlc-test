@@ -1,0 +1,92 @@
+# Pull-request CI for dvlsadvc8/ai-sdlc-test (story S-11; see docs/architecture.md section 5.4 and ADR-0006).
+#
+# Purpose: run the Playwright test suite and validate the Bicep infrastructure definition on every pull
+# request into `main` and on every push to `main`. The job `test` is the required status check for `main`.
+#
+# Deliberately NOT in this workflow (it is the untrusted pull-request path on a public repository):
+#   - no secrets, no `environment:`, no `id-token: write`, no Azure login, no deployment action;
+#   - permissions limited to `contents: read`.
+# Provisioning and deployment live in separate, manually dispatched, environment-gated workflows
+# (provision.yml and deploy-swa.yml, story S-12 / Milestone 0.4).
+#
+# Sequencing note: this file is introduced on the very first story branch (S-1). The Bicep steps are
+# conditional on `infra/main.bicep` existing because that file is only added by story S-12; until then the
+# workflow reports that Bicep validation was skipped rather than failing on a missing file. Once S-12 lands
+# the condition is always true and the steps always run. Every third-party action is pinned to a full
+# commit SHA; Dependabot (.github/dependabot.yml) proposes updates weekly.
+
+name: test
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+# The default GITHUB_TOKEN is read-only for repository contents and has no other scopes.
+permissions:
+  contents: read
+
+# Cancel a superseded run of the same pull request when a new commit is pushed; never cancel `main` runs
+# so the default-branch history keeps one complete result per commit.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js from .nvmrc
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies from lockfile
+        run: npm ci
+
+      - name: Install Playwright Chromium and its system dependencies
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright tests
+        run: npx playwright test
+
+      - name: Upload Playwright report (only on failure)
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-report
+          path: playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7
+
+      # --- Infrastructure as Code validation (no Azure login; purely local compile and lint) ---------------
+      # Conditional until story S-12 adds infra/main.bicep; see the header comment.
+      - name: Detect infra/main.bicep
+        id: infra
+        run: |
+          if [ -f infra/main.bicep ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Bicep validation skipped::infra/main.bicep does not exist yet (added by story S-12); Bicep build and lint were not run."
+          fi
+
+      - name: Bicep build (compile check)
+        if: steps.infra.outputs.present == 'true'
+        run: |
+          az bicep version
+          az bicep build --file infra/main.bicep --stdout > /dev/null
+
+      - name: Bicep lint
+        if: steps.infra.outputs.present == 'true'
+        run: az bicep lint --file infra/main.bicep
