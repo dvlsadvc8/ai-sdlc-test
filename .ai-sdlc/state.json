@@ -2,7 +2,7 @@
   "schema_version": "1",
   "phase": "implementing",
   "created_at": "2026-10-14T05:48:04Z",
-  "updated_at": "2026-12-21T20:40:12Z",
+  "updated_at": "2026-12-21T21:50:22Z",
   "requirements.source": "docs/requirements.md",
   "requirements.source_hash": "b8a9e09c1780a4b940d41ff48ae253b39f4f9e11",
   "requirements.doc": "docs/requirements.md",
@@ -68,9 +68,10 @@
   "iteration.current": "1",
   "iteration.1.status": "in-progress",
   "story.S-1.branch": "feature/S-1-repository-scaffold-and-project-structur",
-  "story.S-1.attempts": "0",
+  "story.S-1.attempts": "1",
   "story.S-1.worktree": ".worktrees/S-1",
   "ci.workflow": ".github/workflows/test.yml",
   "ci.required_check": "test",
-  "story.S-1.pr": "19"
+  "story.S-1.pr": "19",
+  "github.ruleset_id": "30158398"
 }
