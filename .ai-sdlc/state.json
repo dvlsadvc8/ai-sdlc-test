@@ -2,7 +2,7 @@
   "schema_version": "1",
   "phase": "implementing",
   "created_at": "2026-10-14T05:48:04Z",
-  "updated_at": "2026-12-23T02:54:42Z",
+  "updated_at": "2026-12-23T03:01:36Z",
   "requirements.source": "docs/requirements.md",
   "requirements.source_hash": "b8a9e09c1780a4b940d41ff48ae253b39f4f9e11",
   "requirements.doc": "docs/requirements.md",
@@ -88,5 +88,6 @@
   "story.S-4.merged_sha": "954e28d4dfc84074afae931573d6516cc311e56b",
   "story.S-5.branch": "feature/S-5-honour-the-operating-system-theme",
   "story.S-5.attempts": "0",
-  "story.S-5.worktree": ".worktrees/S-5"
+  "story.S-5.worktree": ".worktrees/S-5",
+  "story.S-5.pr": "23"
 }
