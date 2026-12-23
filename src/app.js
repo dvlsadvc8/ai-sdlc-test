@@ -32,9 +32,38 @@
     el.hidden = false;
   }
 
+  function effectiveTheme() {
+    var explicit = document.documentElement.dataset.theme;
+    if (explicit === "light" || explicit === "dark") return explicit;
+    // No data-theme means the light theme. OS colour-scheme support (matchMedia
+    // here plus the CSS media block) ships together in S-5.
+    return "light";
+  }
+
+  // Theme toggle (FR-6): flips an explicit data-theme and persists it best-effort.
+  function initToggle() {
+    var btn = document.getElementById("theme-toggle");
+    if (!btn) return;
+    function sync() {
+      btn.setAttribute("aria-pressed", String(effectiveTheme() === "dark"));
+    }
+    btn.addEventListener("click", function () {
+      var next = effectiveTheme() === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem("theme", next);
+      } catch (e) {
+        // Storage blocked: the choice still applies to this view.
+      }
+      sync();
+    });
+    sync();
+    btn.hidden = false;
+  }
+
   function init() {
     initDate();
-    // S-4 to S-6: add theme toggle initialiser here.
+    initToggle();
   }
 
   init();

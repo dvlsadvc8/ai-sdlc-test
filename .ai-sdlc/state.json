@@ -2,7 +2,7 @@
   "schema_version": "1",
   "phase": "implementing",
   "created_at": "2026-10-14T05:48:04Z",
-  "updated_at": "2026-12-21T22:16:26Z",
+  "updated_at": "2026-12-21T23:08:31Z",
   "requirements.source": "docs/requirements.md",
   "requirements.source_hash": "b8a9e09c1780a4b940d41ff48ae253b39f4f9e11",
   "requirements.doc": "docs/requirements.md",
@@ -80,6 +80,10 @@
   "story.S-2.merged_sha": "62e271b7df834a2f3adb1afb9b1960583baeac88",
   "story.S-3.branch": "feature/S-3-display-the-visitor-s-local-date-on-page",
   "story.S-3.attempts": "0",
-  "story.S-3.worktree": ".worktrees/S-3",
-  "story.S-3.pr": "21"
+  "story.S-3.pr": "21",
+  "story.S-3.merged_sha": "9703ab580e9484bf5b6891fe3d01f437d1160e8e",
+  "story.S-4.branch": "feature/S-4-theme-toggle-switches-themes-without",
+  "story.S-4.attempts": "0",
+  "story.S-4.worktree": ".worktrees/S-4",
+  "story.S-4.pr": "22"
 }
