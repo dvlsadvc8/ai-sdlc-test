@@ -10,7 +10,19 @@
   line-height: 1.5;
 }
 
-/* Manual choice (S-4). OS-preference block is added in S-5. */
+/* OS preference (S-5): dark tokens apply when no manual choice (data-theme) is set.
+   Pure CSS, so the first paint is already correct (no flash). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --color-bg: #121212;
+    --color-text: #ececec;
+    --color-border: #a6a6a6;
+    --color-focus: #7cc4ff;
+  }
+}
+
+/* Manual choice (S-4) overrides the OS preference. */
 :root[data-theme="light"] {
   color-scheme: light;
   --color-bg: #ffffff;

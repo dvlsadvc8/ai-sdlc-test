@@ -76,18 +76,53 @@ test('toggle still works when localStorage throws', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
 
-test.describe('dark OS preference without S-5 support (QA-1)', () => {
+for (const [scheme, theme, pressed, otherBg] of [
+  ['dark', 'rgb(18, 18, 18)', 'true', 'rgb(255, 255, 255)'],
+  ['light', 'rgb(255, 255, 255)', 'false', 'rgb(18, 18, 18)'],
+  ['no-preference', 'rgb(255, 255, 255)', 'false', 'rgb(18, 18, 18)'],
+]) {
+  test.describe(`S-5 OS preference ${scheme}, empty storage`, () => {
+    test.use({ colorScheme: scheme });
+
+    test(`renders ${theme}, aria-pressed=${pressed}, one click flips (AC1-AC3)`, async ({ page }) => {
+      await page.goto('/');
+      const toggle = page.locator('#theme-toggle');
+      await expect(toggle).toBeVisible();
+      await expect(page.locator('html')).not.toHaveAttribute('data-theme', /.*/);
+      expect(await bg(page, 'body')).toBe(theme);
+      await expect(toggle).toHaveAttribute('aria-pressed', pressed);
+      await toggle.click();
+      await expect(page.locator('html')).toHaveAttribute('data-theme', pressed === 'true' ? 'light' : 'dark');
+      await expect(toggle).toHaveAttribute('aria-pressed', String(pressed !== 'true'));
+      expect(await bg(page, 'body')).toBe(otherBg);
+    });
+  });
+}
+
+test.describe('S-5 no flash (AC4)', () => {
+  test.use({ colorScheme: 'dark', javaScriptEnabled: false });
+
+  test('dark tokens come from CSS alone, without JavaScript', async ({ page }) => {
+    await page.goto('/');
+    expect(await bg(page, 'body')).toBe('rgb(18, 18, 18)');
+  });
+});
+
+test.describe('S-5 explicit choice beats OS preference', () => {
   test.use({ colorScheme: 'dark' });
 
-  test('initial state is light and one click reaches dark', async ({ page }) => {
+  test('data-theme="light" renders light under dark OS', async ({ page }) => {
     await page.goto('/');
-    const toggle = page.locator('#theme-toggle');
-    await expect(toggle).toBeVisible();
-    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    await page.evaluate(() => { document.documentElement.dataset.theme = 'light'; });
     expect(await bg(page, 'body')).toBe('rgb(255, 255, 255)');
-    await toggle.click();
-    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
-    expect(await bg(page, 'body')).toBe('rgb(18, 18, 18)');
+  });
+});
+
+test.describe('S-5 matchMedia unavailable', () => {
+  test('falls back to light', async ({ page }) => {
+    await page.addInitScript(() => { window.matchMedia = undefined; });
+    await page.goto('/');
+    await expect(page.locator('#theme-toggle')).toHaveAttribute('aria-pressed', 'false');
   });
 });
 
