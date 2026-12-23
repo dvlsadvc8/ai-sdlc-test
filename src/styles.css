@@ -10,7 +10,7 @@
   line-height: 1.5;
 }
 
-/* Manual choice (S-4). OS-preference block is added in S-6. */
+/* Manual choice (S-4). OS-preference block is added in S-5. */
 :root[data-theme="light"] {
   color-scheme: light;
   --color-bg: #ffffff;

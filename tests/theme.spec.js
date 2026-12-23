@@ -75,3 +75,27 @@ test('toggle still works when localStorage throws', async ({ page }) => {
   await page.locator('#theme-toggle').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
+
+test.describe('dark OS preference without S-5 support (QA-1)', () => {
+  test.use({ colorScheme: 'dark' });
+
+  test('initial state is light and one click reaches dark', async ({ page }) => {
+    await page.goto('/');
+    const toggle = page.locator('#theme-toggle');
+    await expect(toggle).toBeVisible();
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    expect(await bg(page, 'body')).toBe('rgb(255, 255, 255)');
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    expect(await bg(page, 'body')).toBe('rgb(18, 18, 18)');
+  });
+});
+
+test.describe('JavaScript disabled', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('toggle stays hidden', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('#theme-toggle')).toBeHidden();
+  });
+});

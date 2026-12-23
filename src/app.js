@@ -35,8 +35,9 @@
   function effectiveTheme() {
     var explicit = document.documentElement.dataset.theme;
     if (explicit === "light" || explicit === "dark") return explicit;
-    var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    return dark ? "dark" : "light";
+    // No data-theme means the light theme. OS colour-scheme support (matchMedia
+    // here plus the CSS media block) ships together in S-5.
+    return "light";
   }
 
   // Theme toggle (FR-6): flips an explicit data-theme and persists it best-effort.
